@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Phone Book - WhatsApp Messenger{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 style="margin-bottom: 25px; color: #333;">Phone Book</h2>
+
+    <h3 style="margin-bottom: 20px; color: #555;">My Contacts</h3>
+
+    {% if contacts %}
+    <table class="contact-list">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Phone Number</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for contact in contacts %}
+            <tr>
+                <td>{{ contact.name }}</td>
+                <td>{{ contact.phone }}</td>
+                <td>
+                    <form action="{{ url_for('delete_contact', index=loop.index0) }}" method="POST" style="display: inline;">
+                        <button type="submit" class="btn-danger" onclick="return confirm('Are you sure you want to delete this contact?')">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+        <h3>No contacts yet</h3>
+        <p>Add your first contact below</p>
+    </div>
+    {% endif %}
+</div>
+
+<div class="card" style="margin-top: 20px;">
+    <h3 style="margin-bottom: 20px; color: #555;">Add New Contact</h3>
+
+    <form action="{{ url_for('add_contact') }}" method="POST">
+        <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="John Doe" required>
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="text" id="phone" name="phone" placeholder="+1234567890" required>
+            <div class="help-text">Format: +1234567890 (include country code with +)</div>
+        </div>
+
+        <button type="submit">Add Contact</button>
+    </form>
+</div>
+{% endblock %}
